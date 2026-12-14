@@ -10,7 +10,7 @@
 		</data>
 		<key>ios-arm64/GenuinGroup.framework/GenuinGroup</key>
 		<data>
-		lG0LDYM93vC8D/nvr/wVv2JqKP4=
+		3r6RSKPMAKGlf9sPAUe3XhnI14M=
 		</data>
 		<key>ios-arm64/GenuinGroup.framework/Info.plist</key>
 		<data>
@@ -47,7 +47,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinGroup.framework/GenuinGroup</key>
 		<data>
-		On7SRBSArzNF+4cKJPQCwh14Fzw=
+		XO2pSI2C4xWm58NP300RSxwnio8=
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinGroup.framework/Info.plist</key>
 		<data>
@@ -100,7 +100,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			g+TrbJ7xyPEnETWOkpX0XvUUDPqNCyn1nMhcnZDSkLE=
+			pM2nyfPbLpWhZ7zIszH5D7Bs0vR0tLAuU9yxNpHrrLU=
 			</data>
 		</dict>
 		<key>ios-arm64/GenuinGroup.framework/Info.plist</key>
@@ -158,7 +158,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			p79VTjXcxfT8anRCidZ8gsdIBW2KHYOcTIFHwAzGy0w=
+			RGJcqpj4CZhe5VzNDPCKdsgU95GvW8kExrVTrR9LNpk=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/GenuinGroup.framework/Info.plist</key>

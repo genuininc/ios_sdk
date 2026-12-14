@@ -108,6 +108,8 @@ extension SwiftUICore.EnvironmentValues {
 extension GenuinFeed.BGStandardWallView {
   @_Concurrency.MainActor @preconcurrency public func onSearchTapped(_ action: @escaping () -> Swift.Void) -> GenuinFeed.BGStandardWallView<Provider>
   @_Concurrency.MainActor @preconcurrency public func onAccountAction(_ action: @escaping (GenuinFeed.BGSidePanelAction) -> Swift.Void) -> GenuinFeed.BGStandardWallView<Provider>
+  @_Concurrency.MainActor @preconcurrency public func signedOut(_ isSignedOut: Swift.Bool = true) -> GenuinFeed.BGStandardWallView<Provider>
+  @_Concurrency.MainActor @preconcurrency public func browsingBrand(onClose: @escaping () -> Swift.Void) -> GenuinFeed.BGStandardWallView<Provider>
 }
 extension GenuinFeed.BGStandardWallView where Provider == GenuinFeed.BGFeedContainerProvider {
   @_Concurrency.MainActor public init(mainPages: [Core.BGPagerItem] = [], leftOverlayPages: [Core.BGPagerItem] = [], rightOverlayPages: [Core.BGPagerItem] = [], navBarStyle: Core.BGWallNavBarStyle = .init())

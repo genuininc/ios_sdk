@@ -6,6 +6,7 @@ import Core
 import CoreGraphics
 import Foundation
 import Swift
+import SwiftUI
 import UIKit
 import _Concurrency
 import _StringProcessing

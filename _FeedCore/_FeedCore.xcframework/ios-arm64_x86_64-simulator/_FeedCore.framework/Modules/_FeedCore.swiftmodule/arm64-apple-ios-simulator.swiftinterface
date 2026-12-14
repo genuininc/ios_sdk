@@ -11,11 +11,9 @@ import Foundation
 import Swift
 import SwiftUI
 import UIKit
-import WebKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
-import _WebKit_SwiftUI
 public struct BGUIFeedListModel : Swift.Decodable {
   public let placementId: Swift.String?
   public let title: Swift.String?
@@ -241,6 +239,7 @@ extension _FeedCore.BGAdDelegate {
     set
   }
   @_Concurrency.MainActor final public var onCompleted: (() -> Swift.Void)?
+  @_Concurrency.MainActor final public var onPlaybackEnded: (() -> Swift.Void)?
   @_Concurrency.MainActor final public var containerSize: CoreFoundation.CGSize
   @_Concurrency.MainActor final public var onCandidateRequested: ((_FeedCore.BGAdCandidate) -> Swift.Void)?
   @_Concurrency.MainActor final public var onCandidateFailed: ((_FeedCore.BGAdCandidate, Swift.String) -> Swift.Void)?
@@ -257,6 +256,8 @@ extension _FeedCore.BGAdDelegate {
   @_Concurrency.MainActor final public func present(from rootViewController: UIKit.UIViewController)
   @_Concurrency.MainActor final public func attach(to rootViewController: UIKit.UIViewController?)
   @_Concurrency.MainActor final public func setVisible(_ visible: Swift.Bool)
+  @discardableResult
+  @_Concurrency.MainActor final public func refresh() -> Swift.Bool
   @_Concurrency.MainActor final public func reset()
   @_Concurrency.MainActor final public func destroy()
   @_Concurrency.MainActor final public func adSlotDidLoad(_ slot: any Core.IExternalAdSlot)
@@ -267,6 +268,7 @@ extension _FeedCore.BGAdDelegate {
   @_Concurrency.MainActor final public func adSlotDidDismiss(_ slot: any Core.IExternalAdSlot)
   @_Concurrency.MainActor final public func adSlotDidRequestExpand(_ slot: any Core.IExternalAdSlot)
   @_Concurrency.MainActor final public func adSlotDidRequestCollapse(_ slot: any Core.IExternalAdSlot)
+  @_Concurrency.MainActor final public func adSlotDidComplete(_ slot: any Core.IExternalAdSlot)
   public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
 }
 public struct BGAdCandidate {
@@ -352,6 +354,7 @@ public enum BGFeedStringKey : Swift.String, Core.BGStringKey {
   case brand
   case join
   case joined
+  case close
   case reportTitle
   case reportCommentTitle
   case reportUserTitle
@@ -716,7 +719,8 @@ public struct BGProfilePillConfig : Swift.Decodable {
   public var disableTap: Swift.Bool?
   public var hidesAvatar: Swift.Bool?
   public var usesElementPadding: Swift.Bool?
-  public init(showClose: Swift.Bool? = nil, theme: _FeedCore.BGProfilePillTheme? = nil, disableTap: Swift.Bool? = nil, hidesAvatar: Swift.Bool? = nil, usesElementPadding: Swift.Bool? = nil)
+  public var fadesSqueezedTitle: Swift.Bool?
+  public init(showClose: Swift.Bool? = nil, theme: _FeedCore.BGProfilePillTheme? = nil, disableTap: Swift.Bool? = nil, hidesAvatar: Swift.Bool? = nil, usesElementPadding: Swift.Bool? = nil, fadesSqueezedTitle: Swift.Bool? = nil)
   public init(from decoder: any Swift.Decoder) throws
 }
 final public class BGProfilePillLayout : Core.BGCommonLayout {
@@ -773,7 +777,7 @@ public struct BGProfilePillModel : Swift.Identifiable {
   public typealias ID = Swift.String
 }
 extension SwiftUICore.View {
-  @_Concurrency.MainActor @preconcurrency public func bgProfileTap(userId: Swift.String, isBrandUser: Swift.Bool = false, brandId: Swift.Int? = nil, isEnabled: Swift.Bool = true) -> some SwiftUICore.View
+  @_Concurrency.MainActor @preconcurrency public func bgProfileTap(userId: Swift.String, name: Swift.String? = nil, isBrandUser: Swift.Bool = false, brandId: Swift.Int? = nil, isEnabled: Swift.Bool = true) -> some SwiftUICore.View
   
 }
 @_Concurrency.MainActor @preconcurrency public struct BGSectionDetail<TitleAccessory> : SwiftUICore.View where TitleAccessory : SwiftUICore.View {
@@ -1024,18 +1028,24 @@ extension SwiftUICore.EnvironmentValues {
 @_Concurrency.MainActor final public class BGStandardWallCoordinator<Provider> where Provider : Core.IFeedContainerProvider {
   @_Concurrency.MainActor final public var onPagesChanged: (([_FeedCore.BGFeedWallPageContent]) -> Swift.Void)?
   @_Concurrency.MainActor final public var onMenuItemsChanged: (([_FeedCore.BGWallMenuOption]) -> Swift.Void)?
+  @_Concurrency.MainActor final public var onBrandClose: (() -> Swift.Void)?
   @_Concurrency.MainActor public init(attributes: _FeedCore.BGResolvedFeedAttributes, fspConfig: Core.BGFSPConfig? = nil, cardConfig: Core.BGCardConfig? = nil, videoPresentation: Core.BGVideoPresentation = .default, positionStore: Core.BGWallPositionStore, feedContainerProvider: Provider)
   @_Concurrency.MainActor final public func load() async
   @_Concurrency.MainActor final public func setExploreOverlayVisible(_ visible: Swift.Bool)
-  @_Concurrency.MainActor final public func makeExploreFeedPage(_ request: _FeedCore.BGWallFeedLoadRequest, onClose: @escaping () -> Swift.Void) -> _FeedCore.BGFeedWallPageContent
-  @_Concurrency.MainActor final public func makeSectionFeedPages(_ request: _FeedCore.BGWallFeedLoadRequest, onClose: @escaping () -> Swift.Void) -> (pages: [_FeedCore.BGFeedWallPageContent], selectedIndex: Swift.Int)
+  @_Concurrency.MainActor final public func makeExploreFeedPage(_ request: _FeedCore.BGWallFeedLoadRequest, onClose: @escaping () -> Swift.Void) -> Swift.Int
+  @_Concurrency.MainActor final public func makeSectionFeedPages(_ request: _FeedCore.BGWallFeedLoadRequest, onClose: @escaping () -> Swift.Void) -> Swift.Int
   @_Concurrency.MainActor final public func restoreDefaultPages()
+  @_Concurrency.MainActor final public var explorePagesStart: Swift.Int {
+    get
+  }
+  @_Concurrency.MainActor final public func isExplorePage(at index: Swift.Int) -> Swift.Bool
   @objc deinit
 }
 extension _FeedCore.BGStandardWallCoordinator {
   @_Concurrency.MainActor final public var isSectionPagerActive: Swift.Bool {
     get
   }
+  @_Concurrency.MainActor final public func sectionIndex(forPageAt index: Swift.Int) -> Swift.Int?
   @_Concurrency.MainActor final public func syncInlineExplore(toSectionIndex index: Swift.Int)
   @_Concurrency.MainActor final public func retargetSectionFeedPages(_ request: _FeedCore.BGWallFeedLoadRequest) -> Swift.Int?
   @_Concurrency.MainActor final public func exploreOverlayRevealedOverSections()

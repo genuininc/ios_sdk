@@ -6,7 +6,7 @@
 	<dict>
 		<key>ios-arm64/GenuinGMAAds.framework/GenuinGMAAds</key>
 		<data>
-		ZBmqyOWRsF82X8Tgx+WH3pRH4qI=
+		sOPFLAjPuFY4zbeMlgKrGp9b8lA=
 		</data>
 		<key>ios-arm64/GenuinGMAAds.framework/Info.plist</key>
 		<data>
@@ -34,7 +34,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinGMAAds.framework/GenuinGMAAds</key>
 		<data>
-		9UJ8tPKrw9jGWH35uSo6nkNLDAw=
+		qAqcVPmNF/BC364N5iRtks7dwFs=
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinGMAAds.framework/Info.plist</key>
 		<data>
@@ -75,7 +75,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			4Ww9+h+Kg67pnoVF2YDPmB3zqG8ghko10BY4azwTTpg=
+			l1VtfGwzWG1CkGuvfRaOB4xf5VXF8HoIqgIFSZCzWbY=
 			</data>
 		</dict>
 		<key>ios-arm64/GenuinGMAAds.framework/Info.plist</key>
@@ -124,7 +124,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			aC/96Y3H6D8WaVlM5GqUGD7HT0ArjpFat2BaXIih7oo=
+			JB8gbJz2xhMl0ORG5l5XZInP+mPnBC918pZikSLrGAY=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/GenuinGMAAds.framework/Info.plist</key>

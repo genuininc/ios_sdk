@@ -6,7 +6,7 @@
 	<dict>
 		<key>ios-arm64/GenuinSDK.framework/GenuinSDK</key>
 		<data>
-		tP/yLDq/yvfDBt2T5LsnHr3aBUg=
+		KCzNEki08iy8Z+wmfv3WPT1oSNk=
 		</data>
 		<key>ios-arm64/GenuinSDK.framework/Info.plist</key>
 		<data>
@@ -14,11 +14,11 @@
 		</data>
 		<key>ios-arm64/GenuinSDK.framework/Modules/GenuinSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		mdnJXHWeRrBfHbB9dbyxe3+ZKvY=
+		WZH9q+VJqFYgYvrd89ixlOmZ2ZA=
 		</data>
 		<key>ios-arm64/GenuinSDK.framework/Modules/GenuinSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		Jq6D2HSCi8V6lhKOMAevHNew5dY=
+		Flq1VA51PNr5LhQoqWc7VB5JN4E=
 		</data>
 		<key>ios-arm64/GenuinSDK.framework/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -26,15 +26,24 @@
 		</data>
 		<key>ios-arm64/GenuinSDK.framework/_CodeSignature/CodeResources</key>
 		<data>
-		hyj5ESBIfd3rLEPB2TQZgxwSBXc=
+		LBziNuDOdeoJ2zXbw4w4qE+dnpY=
 		</data>
+		<key>ios-arm64/GenuinSDK.framework/en.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			PHHtqd5xdJYg/jmP+0DkZy81nIM=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>ios-arm64/GenuinSDK.framework/xcschememanagement.plist</key>
 		<data>
 		lSXQDNFJPugcVUByd5vEdVnF628=
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/GenuinSDK</key>
 		<data>
-		LtiJD1GKx7Wk65HxEybRQL+xbhw=
+		JA/01BXTmQZbgGdl094WWTkH3Js=
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/Info.plist</key>
 		<data>
@@ -42,19 +51,19 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/Modules/GenuinSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		5aqGT9qGCowxBQ7vG9PnCdepPmE=
+		qAN+HrRfgC0IXvzj2TKEVv+KrEc=
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/Modules/GenuinSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		w5VKwALQt+mRHFID9RxCYNxDi/U=
+		38wP7u9PzrF2tsapsfzCkdEM/V4=
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/Modules/GenuinSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		70f5D1dhSVRFvVe+eaFFS070Dqc=
+		eMq0Bz3beuiX3iIeBCZJrGIStjU=
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/Modules/GenuinSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		5jn61AH2hmyDU3NXGosTmlpx53w=
+		+axnJKxT+dhMgVWQcBWDbVcRc7w=
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -62,8 +71,17 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/_CodeSignature/CodeResources</key>
 		<data>
-		nfEppemyayaGKCt6jzekLLRlhlg=
+		ZvySQW70WBYu8cncwvkmpA2izHw=
 		</data>
+		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/en.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			PHHtqd5xdJYg/jmP+0DkZy81nIM=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/xcschememanagement.plist</key>
 		<data>
 		lSXQDNFJPugcVUByd5vEdVnF628=
@@ -75,7 +93,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			76pjR5Ql1vpkBZCSRxgZ7+CE6g2JE7X4J5zC+WUqFoI=
+			r+FFID4GnVFb9TXR/qgcILrROvNWivWhAZzitktMzLU=
 			</data>
 		</dict>
 		<key>ios-arm64/GenuinSDK.framework/Info.plist</key>
@@ -89,14 +107,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			wepmznpsMF7jdr9HLUNSrudO0xzL8erRs0LCnfJQ5l4=
+			Fy4JkMzCmcdGdfCcvfglB7CzDsny1quqYmdWwJ2MKMk=
 			</data>
 		</dict>
 		<key>ios-arm64/GenuinSDK.framework/Modules/GenuinSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			eYrHj5hgR2nTEod8YFf1ARvMEqM7W5SmfnMP1hhcfoI=
+			mxb8UbgnmO22OP268Jqkp5tLgAQzkyfRxAgSTEo+ej0=
 			</data>
 		</dict>
 		<key>ios-arm64/GenuinSDK.framework/PrivacyInfo.xcprivacy</key>
@@ -110,8 +128,17 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			qV0fXzIcS3lAF9tmcl5zsugUtxpxbuPjXyXISrKN8oI=
+			V8wMgxOGZUNIDcj4AIjxIKAIEt41mw1PTBtlkslqFeQ=
 			</data>
+		</dict>
+		<key>ios-arm64/GenuinSDK.framework/en.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PWv2V79mG+KnmKZA+/fy7Ca3JK5r0AN3HMiSrBZX4uM=
+			</data>
+			<key>optional</key>
+			<true/>
 		</dict>
 		<key>ios-arm64/GenuinSDK.framework/xcschememanagement.plist</key>
 		<dict>
@@ -124,7 +151,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			7+YeRc8YSEcZGXwLWcvB4MKcepUK5b1QtqpHAzGsLCk=
+			8NDPvtoUSdOH7WSFvVez2bxbSZqH5PUYug4z6lh3geI=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/Info.plist</key>
@@ -138,28 +165,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			TFe+H37lwqHAugFVAeb03xBMpt0O4ZizElWvriUFC9E=
+			kwoMvaYYGk1VL7vvdAQ4L+juKZAuV7q5NQRK8oM7HpQ=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/Modules/GenuinSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			yPTiw/WEn176jW2AxNnSTrHPm124DPAG5JNQ5ITzHJc=
+			gk/wJLN7FZ9lZynUKiE15yTVwXqFSk0/2eB33ZzyPtM=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/Modules/GenuinSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JXMPsd6zvqTITve61Lf7cstzzYAdDjrOYSERO8PEpZY=
+			AhVNzgNuRoMaAlJUGuAtUrfVSfSEGmDKHnfzwH06JtY=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/Modules/GenuinSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			/PHSm5ezAzxfg8FMbPe4krn2M2faT/cl1jk+XEWmZd8=
+			uzgjXuScErGcyioIxBhZv37ylYxkrgaQCw4sZ97FpjQ=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/PrivacyInfo.xcprivacy</key>
@@ -173,8 +200,17 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			3SnsCGa1//7WdnWyXiBxDqKSpbj9Ji3pB5xLLDSTBfc=
+			cAUwfZRX+k1tdpLKmpVHOstFhFTWIbSmGbd3dvQ3+30=
 			</data>
+		</dict>
+		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/en.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PWv2V79mG+KnmKZA+/fy7Ca3JK5r0AN3HMiSrBZX4uM=
+			</data>
+			<key>optional</key>
+			<true/>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/GenuinSDK.framework/xcschememanagement.plist</key>
 		<dict>

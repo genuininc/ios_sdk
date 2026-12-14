@@ -10,16 +10,25 @@
 		</data>
 		<key>Modules/GenuinSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		mdnJXHWeRrBfHbB9dbyxe3+ZKvY=
+		WZH9q+VJqFYgYvrd89ixlOmZ2ZA=
 		</data>
 		<key>Modules/GenuinSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		Jq6D2HSCi8V6lhKOMAevHNew5dY=
+		Flq1VA51PNr5LhQoqWc7VB5JN4E=
 		</data>
 		<key>PrivacyInfo.xcprivacy</key>
 		<data>
 		3twJc3y3QbWjHSEZ6BIXWunDC6M=
 		</data>
+		<key>en.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			PHHtqd5xdJYg/jmP+0DkZy81nIM=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>xcschememanagement.plist</key>
 		<data>
 		lSXQDNFJPugcVUByd5vEdVnF628=
@@ -31,14 +40,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			wepmznpsMF7jdr9HLUNSrudO0xzL8erRs0LCnfJQ5l4=
+			Fy4JkMzCmcdGdfCcvfglB7CzDsny1quqYmdWwJ2MKMk=
 			</data>
 		</dict>
 		<key>Modules/GenuinSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			eYrHj5hgR2nTEod8YFf1ARvMEqM7W5SmfnMP1hhcfoI=
+			mxb8UbgnmO22OP268Jqkp5tLgAQzkyfRxAgSTEo+ej0=
 			</data>
 		</dict>
 		<key>PrivacyInfo.xcprivacy</key>
@@ -47,6 +56,15 @@
 			<data>
 			dq++UdSnpMrn/G67rYTojkO5FzcqaHLXwGubKst5siY=
 			</data>
+		</dict>
+		<key>en.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PWv2V79mG+KnmKZA+/fy7Ca3JK5r0AN3HMiSrBZX4uM=
+			</data>
+			<key>optional</key>
+			<true/>
 		</dict>
 		<key>xcschememanagement.plist</key>
 		<dict>

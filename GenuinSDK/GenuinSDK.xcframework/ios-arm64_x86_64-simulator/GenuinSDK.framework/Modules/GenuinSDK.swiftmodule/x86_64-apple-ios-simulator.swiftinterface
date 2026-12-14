@@ -5,6 +5,8 @@
 import Core
 import Foundation
 import Swift
+import SwiftUI
+import UIKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
@@ -29,4 +31,14 @@ extension GenuinSDK.Genuin {
   final public func getVendorConsent() -> Swift.Bool
   final public func getVppaConsent() -> Swift.Bool
   final public func getMaxConsentLayer() -> Swift.Int
+}
+extension GenuinSDK.Genuin {
+  @_Concurrency.MainActor final public func willHandleDeepLink(url: Foundation.URL) -> Swift.Bool
+  @_Concurrency.MainActor final public func handleDeeplink(completion: ((Swift.Bool) -> Swift.Void)?)
+  @_Concurrency.MainActor final public func handleDeeplink(viewController: UIKit.UIViewController)
+  @_Concurrency.MainActor final public func handleRedirectionForApp(fromViewController: UIKit.UIViewController)
+  final public var deepLinkAttribution: [Swift.String : Any]? {
+    get
+  }
+  @_Concurrency.MainActor final public func clearUploadedDeepLinkAttribution()
 }

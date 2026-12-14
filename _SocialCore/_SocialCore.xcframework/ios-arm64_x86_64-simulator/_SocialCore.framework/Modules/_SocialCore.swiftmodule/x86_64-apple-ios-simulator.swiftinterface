@@ -26,7 +26,7 @@ import _SwiftConcurrencyShims
   public typealias Body = @_opaqueReturnTypeOf("$s11_SocialCore08BGSocialB13CreatePostRowV4bodyQrvp", 0) __
 }
 extension SwiftUICore.View {
-  @_Concurrency.MainActor @preconcurrency public func bgOpenGroup(id groupId: Swift.String?) -> some SwiftUICore.View
+  @_Concurrency.MainActor @preconcurrency public func bgOpenGroup(id groupId: Swift.String?, name: Swift.String? = nil) -> some SwiftUICore.View
   
 }
 extension SwiftUICore.EnvironmentValues {

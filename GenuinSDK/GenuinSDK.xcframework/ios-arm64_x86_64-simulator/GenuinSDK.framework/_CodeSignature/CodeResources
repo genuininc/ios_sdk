@@ -10,24 +10,33 @@
 		</data>
 		<key>Modules/GenuinSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		5aqGT9qGCowxBQ7vG9PnCdepPmE=
+		qAN+HrRfgC0IXvzj2TKEVv+KrEc=
 		</data>
 		<key>Modules/GenuinSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		w5VKwALQt+mRHFID9RxCYNxDi/U=
+		38wP7u9PzrF2tsapsfzCkdEM/V4=
 		</data>
 		<key>Modules/GenuinSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		70f5D1dhSVRFvVe+eaFFS070Dqc=
+		eMq0Bz3beuiX3iIeBCZJrGIStjU=
 		</data>
 		<key>Modules/GenuinSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		5jn61AH2hmyDU3NXGosTmlpx53w=
+		+axnJKxT+dhMgVWQcBWDbVcRc7w=
 		</data>
 		<key>PrivacyInfo.xcprivacy</key>
 		<data>
 		3twJc3y3QbWjHSEZ6BIXWunDC6M=
 		</data>
+		<key>en.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			PHHtqd5xdJYg/jmP+0DkZy81nIM=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>xcschememanagement.plist</key>
 		<data>
 		lSXQDNFJPugcVUByd5vEdVnF628=
@@ -39,28 +48,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			TFe+H37lwqHAugFVAeb03xBMpt0O4ZizElWvriUFC9E=
+			kwoMvaYYGk1VL7vvdAQ4L+juKZAuV7q5NQRK8oM7HpQ=
 			</data>
 		</dict>
 		<key>Modules/GenuinSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			yPTiw/WEn176jW2AxNnSTrHPm124DPAG5JNQ5ITzHJc=
+			gk/wJLN7FZ9lZynUKiE15yTVwXqFSk0/2eB33ZzyPtM=
 			</data>
 		</dict>
 		<key>Modules/GenuinSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JXMPsd6zvqTITve61Lf7cstzzYAdDjrOYSERO8PEpZY=
+			AhVNzgNuRoMaAlJUGuAtUrfVSfSEGmDKHnfzwH06JtY=
 			</data>
 		</dict>
 		<key>Modules/GenuinSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			/PHSm5ezAzxfg8FMbPe4krn2M2faT/cl1jk+XEWmZd8=
+			uzgjXuScErGcyioIxBhZv37ylYxkrgaQCw4sZ97FpjQ=
 			</data>
 		</dict>
 		<key>PrivacyInfo.xcprivacy</key>
@@ -69,6 +78,15 @@
 			<data>
 			dq++UdSnpMrn/G67rYTojkO5FzcqaHLXwGubKst5siY=
 			</data>
+		</dict>
+		<key>en.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PWv2V79mG+KnmKZA+/fy7Ca3JK5r0AN3HMiSrBZX4uM=
+			</data>
+			<key>optional</key>
+			<true/>
 		</dict>
 		<key>xcschememanagement.plist</key>
 		<dict>

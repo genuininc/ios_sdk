@@ -14,7 +14,11 @@
 		</data>
 		<key>Modules/GenuinMetaAds.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		zOj2uxaS2BLdYGOAxudEPwL1agA=
+		AEFv/SE5Elgyjc6laJNnvPic9t4=
+		</data>
+		<key>Package.resolved</key>
+		<data>
+		kV+epJgCXs3UMcYU4Lk461PUpDM=
 		</data>
 		<key>PrivacyInfo.xcprivacy</key>
 		<data>
@@ -34,7 +38,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			nCJT6rtgM08Gg2BGlZfG5dq57HjGl8WYEgbwLRp+uS4=
+			yc3GDL+4BbDSfC7J+u4iZBxdokivSm40hIoSPFUnHp0=
+			</data>
+		</dict>
+		<key>Package.resolved</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1gjmZAVVbeEmqE8ounvCx/JqLljSEQqMNWx4qdH9RPY=
 			</data>
 		</dict>
 		<key>PrivacyInfo.xcprivacy</key>

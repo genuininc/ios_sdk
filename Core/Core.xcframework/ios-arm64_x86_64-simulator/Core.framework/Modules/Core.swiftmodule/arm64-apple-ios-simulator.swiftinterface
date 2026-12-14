@@ -8,6 +8,7 @@ import AppTrackingTransparency
 import Combine
 import CommonCrypto
 import Contacts
+import CoreData
 import CoreGraphics
 import CryptoKit
 import DeveloperToolsSupport
@@ -18,9 +19,11 @@ import Security
 import Swift
 import SwiftUI
 import UIKit
+import WebKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
+import _WebKit_SwiftUI
 import os
 @_hasMissingDesignatedInitializers final public class BGAdNetworkCredentials {
   public static let shared: Core.BGAdNetworkCredentials
@@ -91,6 +94,9 @@ public enum BGAdSlotState : Swift.Equatable {
   @_Concurrency.MainActor func present(from rootViewController: UIKit.UIViewController)
   @_Concurrency.MainActor var canRequestExpand: Swift.Bool { get set }
   @_Concurrency.MainActor var canRequestCollapse: Swift.Bool { get set }
+  @_Concurrency.MainActor var refreshesOnSurfaceSwitch: Swift.Bool { get }
+  @_Concurrency.MainActor var reportsPlaybackCompletion: Swift.Bool { get }
+  @_Concurrency.MainActor var fallbackDisplayDuration: Foundation.TimeInterval? { get }
   @_Concurrency.MainActor func setVisible(_ visible: Swift.Bool)
   @_Concurrency.MainActor func destroy()
 }
@@ -105,6 +111,18 @@ extension Core.IExternalAdSlot {
     get
     set
   }
+  @_Concurrency.MainActor public var refreshesOnSurfaceSwitch: Swift.Bool {
+    get
+  }
+  @_Concurrency.MainActor public var reportsPlaybackCompletion: Swift.Bool {
+    get
+  }
+  @_Concurrency.MainActor public var fallbackDisplayDuration: Foundation.TimeInterval? {
+    get
+  }
+}
+public enum BGExternalAdTiming {
+  public static let standardDuration: Swift.Double
 }
 @_Concurrency.MainActor public protocol IExternalAdSlotDelegate : AnyObject {
   @_Concurrency.MainActor func adSlotDidLoad(_ slot: any Core.IExternalAdSlot)
@@ -115,6 +133,7 @@ extension Core.IExternalAdSlot {
   @_Concurrency.MainActor func adSlotDidDismiss(_ slot: any Core.IExternalAdSlot)
   @_Concurrency.MainActor func adSlotDidRequestExpand(_ slot: any Core.IExternalAdSlot)
   @_Concurrency.MainActor func adSlotDidRequestCollapse(_ slot: any Core.IExternalAdSlot)
+  @_Concurrency.MainActor func adSlotDidComplete(_ slot: any Core.IExternalAdSlot)
 }
 extension Core.IExternalAdSlotDelegate {
   @_Concurrency.MainActor public func adSlotDidLoad(_: any Core.IExternalAdSlot)
@@ -125,6 +144,7 @@ extension Core.IExternalAdSlotDelegate {
   @_Concurrency.MainActor public func adSlotDidDismiss(_: any Core.IExternalAdSlot)
   @_Concurrency.MainActor public func adSlotDidRequestExpand(_: any Core.IExternalAdSlot)
   @_Concurrency.MainActor public func adSlotDidRequestCollapse(_: any Core.IExternalAdSlot)
+  @_Concurrency.MainActor public func adSlotDidComplete(_: any Core.IExternalAdSlot)
 }
 public protocol IExternalAdNetwork : AnyObject {
   var platform: Swift.String { get }
@@ -387,6 +407,7 @@ public struct BGNavigationBarConfig {
     case system
     case custom
     case hidden
+    case pill
     public init?(rawValue: Swift.String)
     public typealias RawValue = Swift.String
     public var rawValue: Swift.String {
@@ -468,7 +489,7 @@ public struct BGHeroPresentation : Swift.Identifiable {
 }
 @available(iOS 16, *)
 @_Concurrency.MainActor @preconcurrency public struct BGNavigationRoot<Content> : SwiftUICore.View where Content : SwiftUICore.View {
-  @_Concurrency.MainActor @preconcurrency public init(@SwiftUICore.ViewBuilder content: @escaping () -> Content)
+  @_Concurrency.MainActor @preconcurrency public init(onDismiss: (() -> Swift.Void)? = nil, @SwiftUICore.ViewBuilder content: @escaping () -> Content)
   @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
     get
   }
@@ -490,7 +511,8 @@ public enum BGSDKEnvironment {
 public struct BGSDKConfig {
   public var navigationStyle: Core.BGNavigationBarConfig.Style
   public var environment: Core.BGSDKEnvironment
-  public init(navigationStyle: Core.BGNavigationBarConfig.Style = .system, environment: Core.BGSDKEnvironment = .prod)
+  public var clearsTokensOnFreshInstall: Swift.Bool
+  public init(navigationStyle: Core.BGNavigationBarConfig.Style = .system, environment: Core.BGSDKEnvironment = .prod, clearsTokensOnFreshInstall: Swift.Bool = true)
   public static let `default`: Core.BGSDKConfig
 }
 @available(iOS 16, *)
@@ -575,7 +597,7 @@ final public class BGNavigationCoordinator : Combine.ObservableObject {
   final public func popToRoot()
   final public func presentSheet(_ view: some View)
   final public func presentFullScreen(_ view: some View)
-  final public func presentFullScreenPush(_ view: some View)
+  final public func presentFullScreenPush(_ view: some View, title: Swift.String? = nil, onDismiss: (() -> Swift.Void)? = nil)
   final public func presentHeroFullScreen(_ view: some View, sourceFrame: @escaping () -> CoreFoundation.CGRect = { .zero }, config: Core.BGHeroTransitionConfig = .default, heroContent: SwiftUICore.AnyView? = nil, onClose: (() -> Swift.Void)? = nil, onWillClose: (() -> Swift.Void)? = nil, onDidExpand: (() -> Swift.Void)? = nil, onWillExpand: (() -> Swift.Void)? = nil)
   final public func dismiss()
   weak public static var active: Core.BGNavigationCoordinator?
@@ -604,6 +626,9 @@ open class BGNetworkRequest {
   final public let headers: [Swift.String : Swift.String]?
   final public let body: (any Swift.Encodable)?
   final public let extractsTokens: Swift.Bool
+  open var timeoutInterval: Foundation.TimeInterval? {
+    get
+  }
   public init(method: Core.BGHTTPMethod, url: Foundation.URL, headers: [Swift.String : Swift.String]? = nil, body: (any Swift.Encodable)? = nil, extractsTokens: Swift.Bool = false) throws
   public static func addQueryParams(to url: Foundation.URL, newParams: [Swift.String : Swift.String?]) -> Foundation.URL?
   @objc deinit
@@ -903,6 +928,8 @@ public protocol IBGPlayerManager : AnyObject {
   func pauseAllPlaying(reason: Core.BGPauseReason) -> [Core.BGPlayingCard]
   func suspendPlaybackForPresentedScreen() -> [Core.BGPlayingCard]
   func restorePlayback(_ cards: [Core.BGPlayingCard])
+  func holdPlayback(containerIds: Swift.Set<Swift.String>, owner: Foundation.UUID) -> [Core.BGPlayingCard]
+  func releasePlayback(owner: Foundation.UUID)
   var focusedPlacementId: Swift.String? { get }
   var hasAnyFocusedPlacement: Swift.Bool { get }
   func setExclusiveFocus(globalId: Swift.String)
@@ -915,6 +942,8 @@ public protocol IBGPlayerManager : AnyObject {
 extension Core.IBGPlayerManager {
   public func restorePosition(uniqueId: Swift.String, containerId: Swift.String, toSeconds seconds: Swift.Double)
   public func inStreamPostrollDidComplete(uniqueId _: Swift.String, containerId _: Swift.String)
+  public func holdPlayback(containerIds _: Swift.Set<Swift.String>, owner _: Foundation.UUID) -> [Core.BGPlayingCard]
+  public func releasePlayback(owner _: Foundation.UUID)
 }
 @_Concurrency.MainActor @preconcurrency public struct BGIconButton : SwiftUICore.View {
   @_Concurrency.MainActor @preconcurrency public init(model: Core.BGIconButtonModel)
@@ -1784,7 +1813,6 @@ public enum BGTextAlignment : Swift.String, Swift.Decodable {
 }
 @_Concurrency.MainActor @preconcurrency public struct BGTextView : SwiftUICore.View {
   @_Concurrency.MainActor @preconcurrency public init(id _: Swift.String, layout: Core.BGTextLayout?, model: Core.BGTextModel)
-  @_Concurrency.MainActor @preconcurrency public init(id _: Swift.String, decodedLayout: Core.BGTextLayout?, model: Core.BGTextModel)
   @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
     get
   }
@@ -2200,6 +2228,9 @@ public struct BGPagerItem : Swift.Identifiable {
     set
   }
   @_Concurrency.MainActor final public let wallPositionStore: Core.BGWallPositionStore
+  @_Concurrency.MainActor final public var holdsMainActivation: Swift.Bool {
+    get
+  }
   @_Concurrency.MainActor public init(mainPages: [Core.BGPagerItem] = [], leftOverlayPages: [Core.BGPagerItem] = [], rightOverlayPages: [Core.BGPagerItem] = [])
   @_Concurrency.MainActor final public func updateMainPages(_ newPages: [Core.BGPagerItem])
   @_Concurrency.MainActor final public func updateLeftOverlayPages(_ newPages: [Core.BGPagerItem])
@@ -2208,6 +2239,9 @@ public struct BGPagerItem : Swift.Identifiable {
   @_Concurrency.MainActor final public func selectMainPageKeepingOverlay(at index: Swift.Int)
   @_Concurrency.MainActor final public func willActivateCurrentMainPage()
   @_Concurrency.MainActor final public func deactivateCurrentMainPage()
+  @_Concurrency.MainActor final public func showLeftOverlayPage(at index: Swift.Int)
+  @_Concurrency.MainActor final public func holdMainActivation()
+  @_Concurrency.MainActor final public func releaseMainActivation()
   @_Concurrency.MainActor final public var activeNavIndex: Swift.Int {
     get
   }
@@ -2553,6 +2587,9 @@ public enum BGScreen : Swift.String {
   case web
   case settings
   case inviteContacts
+  case communityDetail
+  case communityCreateBasic
+  case loopDetail
   public init?(rawValue: Swift.String)
   public typealias RawValue = Swift.String
   public var rawValue: Swift.String {

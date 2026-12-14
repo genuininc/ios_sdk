@@ -8,21 +8,29 @@
 		<data>
 		DYfLW16TLmfKGGvGxvWrhAKmAnk=
 		</data>
+		<key>BGLinkAttribution.momd/BGLinkAttribution.mom</key>
+		<data>
+		oWcNKQQUpK38Juz/Dkc/BjiONtQ=
+		</data>
+		<key>BGLinkAttribution.momd/VersionInfo.plist</key>
+		<data>
+		vWLfd1T+yaxN5YnQPfziJIXnZt0=
+		</data>
 		<key>Info.plist</key>
 		<data>
 		6qs6Zh5ttZB03ojZayiu+m1zOIQ=
 		</data>
 		<key>Modules/Core.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		NeBlzESx482124FMRzpxkTNcoI8=
+		1vevDe9N0FCfardx1sP+tFmOUvA=
 		</data>
 		<key>Modules/Core.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		KYp/diNy5FryvpB/RI4JEdYRIPs=
+		FqxTHK+wbonK+dus8i5ZDiwTn2w=
 		</data>
 		<key>Package.resolved</key>
 		<data>
-		Ni6mE0VQ9O4HromXkoTxrJPecIg=
+		cj1Gl3K6UNj5HpTogGcpsF/HuPE=
 		</data>
 		<key>PrivacyInfo.xcprivacy</key>
 		<data>
@@ -36,7 +44,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			g+RcnuDH+6DNkFNEhR8QFB5gVZI=
+			2UJ3g5lIFKVHi+zLPTiQJQ4nUv0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -55,25 +63,39 @@
 			0SGARlKew+uoEiXDlHvuedd3uhYs7mVkexXbA2n5zFU=
 			</data>
 		</dict>
+		<key>BGLinkAttribution.momd/BGLinkAttribution.mom</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YqyAu+Vuj3womcJTcA8bIXpr6NLBBWJNrNp9XPqv0Qc=
+			</data>
+		</dict>
+		<key>BGLinkAttribution.momd/VersionInfo.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sloiCnHQCi2MTsAFtK4OeI/g0JyfFI8PhJ40vHQvZZs=
+			</data>
+		</dict>
 		<key>Modules/Core.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			A3bVnRJEpVE4LO3ZnPiJNPtyx6I4yZZmehK1JiAGQ64=
+			A12Qs3uEdBgoAzemFGQK2DbQ4Tq35vXvLNT4Oojt4gA=
 			</data>
 		</dict>
 		<key>Modules/Core.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			muMcplBazsqXAFCLyColwKz3BcbCvywe8Usn4riOSpw=
+			63L+q/GlBzJ6N2UmDkUYmi6mJN+oWYwXD95Tw679EYg=
 			</data>
 		</dict>
 		<key>Package.resolved</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			MXqlpYUjJViKF4AXqrxx0fQnWF1JahGf0TfEPg05AcQ=
+			uroozcax2w5Vedz0m64lv/0aLu593l2fu9vhUJ98kVE=
 			</data>
 		</dict>
 		<key>PrivacyInfo.xcprivacy</key>
@@ -94,7 +116,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			2YLANwziG1IsCzLWenAR9isjNN9Vb6bwJ0fhkoEBy4g=
+			UPQcHxqCLCIBDRtnaDVHhwFdlwnDhL2u8QIZQ1tIZLM=
 			</data>
 			<key>optional</key>
 			<true/>

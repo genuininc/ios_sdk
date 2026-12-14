@@ -14,19 +14,19 @@
 		</data>
 		<key>Modules/GenuinFeed.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		qj4GtYoe36ankZ9geLQ4txJSmnw=
+		k86sZ0r+B5Oq44uQYKd00H+7c/Y=
 		</data>
 		<key>Modules/GenuinFeed.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		A6fWNkKMS5mD13J8feagR78Fjdc=
+		V7l4lWlgEgnhQx3LWUc/AafLw04=
 		</data>
 		<key>Modules/GenuinFeed.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		R/F4odFEUJlhmdcMbnTImkLRtnU=
+		aRHk9EskGSFxyo+JBn4jqhvDH/s=
 		</data>
 		<key>Modules/GenuinFeed.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		iPhWEsXfdO9HPLNv9ubSuFcPQGs=
+		L6pzkJFlm9v/iCo2YgJkM/N9it8=
 		</data>
 		<key>Package.resolved</key>
 		<data>
@@ -63,28 +63,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			4pDfRHEKfWzgJAMrGzLVeZEWmvz9oyMPKes+kMaXanw=
+			yJ6A4qeC3ifUCrT/O/zZrfl2u3rqg3bZa3zPS9g/Dmk=
 			</data>
 		</dict>
 		<key>Modules/GenuinFeed.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xD5dvngN4oCDBZXpKHFG2m2jXqheSf91m44wKkbUwzo=
+			PGGH8CfwYV0pubxgwZTEqkAsX5ghte/TWXlEnq6atjU=
 			</data>
 		</dict>
 		<key>Modules/GenuinFeed.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			TV1kaWuw9w4jx/+6eLrKq/UTLE9Y9WwzWdgs/oFpzvw=
+			u0uAFLfA8UW6hE3dzEKIxnfBBW363wZh93mzT5aLVE0=
 			</data>
 		</dict>
 		<key>Modules/GenuinFeed.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			tUMHUyLzoPETKPIF5OfombmVchUUUVQQn6zOiFUe+Kc=
+			fu6PdmJfqRcHnpwM7BIX0ce8p0sIxDz6Dn5JXQ/oTKs=
 			</data>
 		</dict>
 		<key>Package.resolved</key>
